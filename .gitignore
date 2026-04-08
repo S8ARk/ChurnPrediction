@@ -51,3 +51,5 @@ frontend/.env.production
 *.swp
 *.swo
 Thumbs.db
+
+summary.json

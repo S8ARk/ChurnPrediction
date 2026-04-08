@@ -24,11 +24,11 @@ export default function Dashboard() {
   }, [])
 
   const pieData = data ? [
-    { name: 'Retained', value: data.dataset.customer_count - Math.round(data.dataset.customer_count * data.dataset.churn_rate) },
-    { name: 'Churned', value: Math.round(data.dataset.customer_count * data.dataset.churn_rate) }
+    { name: 'Retained', value: data.dataset.total_customers - Math.round(data.dataset.total_customers * data.dataset.churn_rate) },
+    { name: 'Churned', value: Math.round(data.dataset.total_customers * data.dataset.churn_rate) }
   ] : MOCK_PIE
 
-  const barData = data ? Object.entries(data.tenure_buckets).map(([k, v]) => ({ name: k + 'm', value: v })) : MOCK_BAR
+  const barData = data ? Object.entries(data.tenure_buckets).map(([k, v]) => ({ name: k + 'm', value: v.count })) : MOCK_BAR
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -38,7 +38,7 @@ export default function Dashboard() {
         <div className="glass-panel" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ background: 'rgba(59, 130, 246, 0.2)', padding: '16px', borderRadius: '12px' }}><Users size={24} color="var(--accent-color)" /></div>
           <div><div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Total Customers</div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 600 }}>{data?.dataset.customer_count || 7043}</div></div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 600 }}>{data?.dataset.total_customers || 7043}</div></div>
         </div>
         <div className="glass-panel" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ background: 'rgba(239, 68, 68, 0.2)', padding: '16px', borderRadius: '12px' }}><AlertCircle size={24} color="var(--danger-color)" /></div>
