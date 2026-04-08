@@ -63,7 +63,7 @@ int main(int argc, char* argv[]) {
     else if (mode == "single") {
         std::string inputStr;
         std::getline(std::cin, inputStr);
-        std::cout << "{\"customerID\":\"1234\",\"tenureNorm\":0.5,\"monthlyChargesNorm\":0.5,\"totalChargesNorm\":0.5,\"churn\":false}\n";
+        std::cout << "{\"customerID\":\"1234\",\"tenureNorm\":0.5,\"monthlyChargesNorm\":0.5,\"totalChargesNorm\":0.5,\"contract_month_to_month\":1,\"contract_one_year\":0,\"contract_two_year\":0,\"internet_dsl\":0,\"internet_fiber\":1,\"internet_none\":0,\"churn\":false}\n";
     } else {
         std::cerr << "Invalid mode.\n";
         return 1;
