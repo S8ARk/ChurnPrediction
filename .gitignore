@@ -1,0 +1,53 @@
+# === PYTHON ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Model files — large, regeneratable by running train.py
+python/models_saved/*.pkl
+python/models_saved/*.joblib
+
+# Environment secrets
+.env
+python/.env
+
+# === C++ ===
+cpp/build/
+*.o
+*.out
+*.a
+*.so
+cpp/src/**/*.dSYM/
+
+# Compiled binary — regeneratable by running build_cpp.sh
+cpp/build/preprocessor
+
+# === DATA — CRITICAL ===
+# Raw dataset: Kaggle ToS requires manual download
+python/data/telco_raw.csv
+# Clean dataset: regeneratable from raw via C++ preprocessor
+python/data/telco_clean.csv
+python/data/stats.json
+python/data/roc_data.json
+python/data/evaluation.json
+
+# === FRONTEND ===
+node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.production
+
+# === IDE ===
+.vscode/
+.idea/
+*.DS_Store
+*.swp
+*.swo
+Thumbs.db
