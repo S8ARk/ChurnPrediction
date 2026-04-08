@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-8.4.1, pluggy-1.6.0 -- C:\Users\91950\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\91950\Code_Files\ChurnPrd\python
+plugins: anyio-4.9.0
+collecting ... collected 0 items / 1 error
+
+=================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_ml_pipeline.py __________________
+ImportError while importing test module 'C:\Users\91950\Code_Files\ChurnPrd\python\tests\test_ml_pipeline.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_ml_pipeline.py:3: in <module>
+    from ml.pipeline import ChurnPredictor
+E   ModuleNotFoundError: No module named 'ml'
+=========================== short test summary info ===========================
+ERROR tests/test_ml_pipeline.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+============================== 1 error in 0.27s ===============================
