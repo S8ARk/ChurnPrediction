@@ -1,0 +1,40 @@
+{
+  "features": [
+    {
+      "name": "totalChargesNorm",
+      "value": 0.3265
+    },
+    {
+      "name": "monthlyChargesNorm",
+      "value": 0.3088
+    },
+    {
+      "name": "tenureNorm",
+      "value": 0.1846
+    },
+    {
+      "name": "contract_month_to_month",
+      "value": 0.0818
+    },
+    {
+      "name": "internet_fiber",
+      "value": 0.0513
+    },
+    {
+      "name": "contract_two_year",
+      "value": 0.0178
+    },
+    {
+      "name": "internet_none",
+      "value": 0.0157
+    },
+    {
+      "name": "internet_dsl",
+      "value": 0.0075
+    },
+    {
+      "name": "contract_one_year",
+      "value": 0.0061
+    }
+  ]
+}

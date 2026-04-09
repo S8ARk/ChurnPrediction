@@ -9,3 +9,7 @@ async def get_summary(request: Request):
 @router.get("/analytics/roc")
 async def get_roc(request: Request):
     return {"status": "ok", "data": request.app.state.roc_data}
+
+@router.get("/analytics/features")
+async def get_features(request: Request):
+    return {"status": "ok", "data": request.app.state.feature_importance}

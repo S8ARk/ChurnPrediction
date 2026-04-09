@@ -8,7 +8,7 @@ app = FastAPI(title="ChurnSight API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -22,6 +22,8 @@ async def startup():
         app.state.evaluation = json.load(f)
     with open("data/roc_data.json") as f:
         app.state.roc_data = json.load(f)
+    with open("data/feature_importance.json") as f:
+        app.state.feature_importance = json.load(f)
 
 app.include_router(predict.router,   prefix="/api")
 app.include_router(models.router,    prefix="/api")

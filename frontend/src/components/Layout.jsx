@@ -1,6 +1,6 @@
 import React from 'react'
 import { Outlet, NavLink } from 'react-router-dom'
-import { Activity, BrainCircuit, Table, Menu } from 'lucide-react'
+import { Activity, BrainCircuit, Table, BarChart2 } from 'lucide-react'
 
 export default function Layout() {
   return (
@@ -23,6 +23,14 @@ export default function Layout() {
           })}>
             <Activity size={20} /> Dashboard
           </NavLink>
+          <NavLink to="/evaluation" style={({ isActive }) => ({
+            padding: '12px 16px', borderRadius: '8px', textDecoration: 'none', color: isActive ? 'white' : 'var(--text-secondary)',
+            background: isActive ? 'rgba(59, 130, 246, 0.2)' : 'transparent',
+            display: 'flex', alignItems: 'center', gap: '12px', transition: 'all 0.2s',
+            fontWeight: isActive ? 600 : 400
+          })}>
+            <BarChart2 size={20} /> Model Evaluation
+          </NavLink>
           <NavLink to="/predict" style={({ isActive }) => ({
             padding: '12px 16px', borderRadius: '8px', textDecoration: 'none', color: isActive ? 'white' : 'var(--text-secondary)',
             background: isActive ? 'rgba(59, 130, 246, 0.2)' : 'transparent',
@@ -41,6 +49,7 @@ export default function Layout() {
           </NavLink>
         </nav>
       </aside>
+
 
       {/* Main Content */}
       <main style={{ flex: 1, padding: '16px 24px 16px 0', display: 'flex', flexDirection: 'column', height: '100vh', overflowY: 'auto' }}>

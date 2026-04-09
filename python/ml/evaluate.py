@@ -62,3 +62,17 @@ with open("data/evaluation.json", "w") as f:
 
 with open("data/roc_data.json", "w") as f:
     json.dump(roc_data, f, indent=2)
+
+rf_model = models["rf"]
+try:
+    importances = rf_model.feature_importances_
+    feature_names = X_test.columns.tolist()
+    feature_importance = [
+        {"name": name, "value": round(float(imp), 4)}
+        for name, imp in zip(feature_names, importances)
+    ]
+    feature_importance.sort(key=lambda x: x["value"], reverse=True)
+    with open("data/feature_importance.json", "w") as f:
+        json.dump({"features": feature_importance}, f, indent=2)
+except Exception as e:
+    print(f"Skipping feature importance extraction: {e}")
